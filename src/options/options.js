@@ -35,11 +35,35 @@ function addRow(name, url, btnText, onClick) {
   tdName.textContent = name;
   const tdUrl = document.createElement("td");
   tdUrl.textContent = url;
+  const tdLatency = document.createElement("td");
+  tdLatency.className = "latency";
+  tdLatency.dataset.url = url;
+  const testBtn = document.createElement("button");
+  testBtn.textContent = "测试";
+  testBtn.addEventListener("click", () => runTest(tdLatency));
+  tdLatency.appendChild(testBtn);
   const tdBtn = document.createElement("td");
   tdBtn.appendChild(btn);
-  tr.append(tdName, tdUrl, tdBtn);
+  tr.append(tdName, tdUrl, tdLatency, tdBtn);
   rowsEl.appendChild(tr);
 }
+
+async function runTest(td) {
+  td.classList.remove("ok", "fail");
+  td.textContent = "…";
+  const ms = await testServer(td.dataset.url);
+  if (ms === null) {
+    td.textContent = "超时";
+    td.classList.add("fail");
+  } else {
+    td.textContent = `${ms} ms`;
+    td.classList.add("ok");
+  }
+}
+
+document.getElementById("testAll").addEventListener("click", () => {
+  document.querySelectorAll("td.latency").forEach(runTest);
+});
 
 document.getElementById("addForm").addEventListener("submit", async (e) => {
   e.preventDefault();

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DoH 快速切换",
   "description": "管理常用 DoH（安全 DNS）服务器：一键复制模板地址并打开浏览器设置页，快速完成切换。支持 Edge / Chrome。",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "permissions": ["storage", "clipboardWrite"],
   "host_permissions": ["https://*/*"],
   "action": {

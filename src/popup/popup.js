@@ -48,25 +48,6 @@ async function selectServer(server) {
   });
 }
 
-async function testServer(url) {
-  const started = performance.now();
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 5000);
-  try {
-    // 优先 JSON API；不支持的服务器通常也会返回 4xx，同样证明可达
-    await fetch(`${url}?name=example.com&type=A`, {
-      headers: { accept: "application/dns-json" },
-      signal: ctrl.signal,
-      cache: "no-store",
-    });
-    return Math.round(performance.now() - started);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 document.getElementById("testAll").addEventListener("click", async () => {
   const items = [...listEl.querySelectorAll("li")];
   await Promise.all(

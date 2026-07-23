@@ -14,12 +14,15 @@
     form { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; }
     .muted { color: #888; font-size: 12px; }
     .err { color: #d92d20; }
+    .latency.ok { color: #067647; }
+    .latency.fail { color: #d92d20; }
   </style>
 </head>
 <body>
   <h1>服务器管理</h1>
+  <p><button id="testAll">测试全部延迟</button></p>
   <table>
-    <thead><tr><th>名称</th><th>DoH 模板地址</th><th></th></tr></thead>
+    <thead><tr><th>名称</th><th>DoH 模板地址</th><th>延迟</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <h2>添加自定义服务器</h2>
