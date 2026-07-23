@@ -76,6 +76,38 @@ footer {
   padding: 3px 10px;
   cursor: pointer;
 }
+#sitesSection {
+  margin: 0 12px 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+#sitesSection summary {
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#sitesSection summary::marker { content: ""; }
+#testSites {
+  border: 1px solid var(--border);
+  background: none;
+  border-radius: 6px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+#siteList {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+#siteList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px;
+}
+
 #toast {
   position: fixed;
   left: 50%;

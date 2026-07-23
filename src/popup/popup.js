@@ -67,8 +67,45 @@ document.getElementById("testAll").addEventListener("click", async () => {
   );
 });
 
+function renderSites() {
+  const siteList = document.getElementById("siteList");
+  siteList.innerHTML = "";
+  for (const s of TEST_SITES) {
+    const li = document.createElement("li");
+    li.dataset.url = s.url;
+    li.innerHTML = `
+      <div class="server-info"><div class="server-name"></div></div>
+      <span class="latency"></span>`;
+    li.querySelector(".server-name").textContent = s.name;
+    siteList.appendChild(li);
+  }
+}
+
+document.getElementById("testSites").addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById("sitesSection").open = true;
+  const items = [...document.querySelectorAll("#siteList li")];
+  await Promise.all(
+    items.map(async (li) => {
+      const el = li.querySelector(".latency");
+      el.textContent = "…";
+      el.className = "latency";
+      const ms = await testSite(li.dataset.url);
+      if (ms === null) {
+        el.textContent = "不通";
+        el.classList.add("fail");
+      } else {
+        el.textContent = `${ms} ms`;
+        el.classList.add("ok");
+      }
+    })
+  );
+});
+
 document.getElementById("openOptions").addEventListener("click", () => {
   chrome.runtime.openOptionsPage();
 });
 
 render();
+renderSites();

@@ -8,6 +8,31 @@ const DEFAULT_SERVERS = [
   { id: "adguard", name: "AdGuard", url: "https://dns.adguard-dns.com/dns-query", builtin: true },
 ];
 
+const TEST_SITES = [
+  { name: "X (Twitter)", url: "https://x.com/" },
+  { name: "Facebook", url: "https://www.facebook.com/" },
+  { name: "Google", url: "https://www.google.com/generate_204" },
+  { name: "YouTube", url: "https://www.youtube.com/" },
+  { name: "GitHub", url: "https://github.com/" },
+  { name: "Wikipedia", url: "https://www.wikipedia.org/" },
+  { name: "百度", url: "https://www.baidu.com/" },
+];
+
+// 测试网站可达性（走浏览器当前生效的 DNS/网络，用于验证切换效果）
+async function testSite(url) {
+  const started = performance.now();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    await fetch(url, { method: "HEAD", signal: ctrl.signal, cache: "no-store", redirect: "follow" });
+    return Math.round(performance.now() - started);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadServers() {
   const { customServers = [], hiddenBuiltins = [] } = await chrome.storage.sync.get([
     "customServers",

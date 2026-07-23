@@ -11,6 +11,11 @@
   </header>
   <p class="hint">点击服务器：复制地址并打开设置页，在「使用安全的 DNS」→「选择服务提供商」中粘贴即可。</p>
   <ul id="serverList"></ul>
+  <details id="sitesSection">
+    <summary>网站连通性 <button id="testSites">测试</button></summary>
+    <ul id="siteList"></ul>
+    <p class="note" style="margin:4px 12px;">反映浏览器当前生效的 DNS/网络状况，可用于验证切换效果。</p>
+  </details>
   <div id="toast" hidden></div>
   <footer>
     <span class="note">★ 为上次选择（非浏览器实际状态）</span>
