@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>DoH 快速切换</h1>
+    <button id="openOptions" title="管理服务器">⚙</button>
+  </header>
+  <p class="hint">点击服务器：复制地址并打开设置页，在「使用安全的 DNS」→「选择服务提供商」中粘贴即可。</p>
+  <ul id="serverList"></ul>
+  <div id="toast" hidden></div>
+  <footer>
+    <span class="note">★ 为上次选择（非浏览器实际状态）</span>
+    <button id="testAll">测试连通性</button>
+  </footer>
+  <script src="servers.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
