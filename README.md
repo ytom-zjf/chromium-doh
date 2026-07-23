@@ -1,6 +1,6 @@
 # DoH 快速切换（Edge / Chrome 扩展）
 
-管理常用 DoH（安全 DNS）服务器：点击即复制模板地址并自动打开浏览器设置页（Edge：`edge://settings/privacy`，Chrome：`chrome://settings/security`），在「使用安全的 DNS」→「选择服务提供商」中粘贴完成切换。
+管理常用 DoH（安全 DNS）服务器：点击即复制模板地址并自动打开浏览器设置页（Edge：`edge://settings/privacy/security`，Chrome：`chrome://settings/security`），在「使用安全的 DNS」→「选择服务提供商」中粘贴完成切换。
 
 > 说明：Chromium 扩展 API 不开放 DoH 设置，因此无法全自动切换，本扩展采用"复制 + 跳转设置页"的辅助方案。
 

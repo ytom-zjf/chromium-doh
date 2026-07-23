@@ -44,7 +44,7 @@ async function selectServer(server) {
   // Edge 的安全 DNS 在隐私页，Chrome 在安全页；此类内部页面只能通过 API 打开
   const isEdge = navigator.userAgent.includes("Edg/");
   chrome.tabs.create({
-    url: isEdge ? "edge://settings/privacy" : "chrome://settings/security",
+    url: isEdge ? "edge://settings/privacy/security" : "chrome://settings/security",
   });
 }
 
