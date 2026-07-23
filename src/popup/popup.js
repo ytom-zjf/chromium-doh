@@ -41,8 +41,11 @@ async function selectServer(server) {
   await chrome.storage.sync.set({ lastSelected: server.url });
   await render();
   toast(`已复制 ${server.name}，正在打开设置页…`);
-  // edge:// 页面只能通过 API 打开，普通链接会被拦截
-  chrome.tabs.create({ url: "edge://settings/privacy" });
+  // Edge 的安全 DNS 在隐私页，Chrome 在安全页；此类内部页面只能通过 API 打开
+  const isEdge = navigator.userAgent.includes("Edg/");
+  chrome.tabs.create({
+    url: isEdge ? "edge://settings/privacy" : "chrome://settings/security",
+  });
 }
 
 async function testServer(url) {

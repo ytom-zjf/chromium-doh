@@ -25,7 +25,8 @@ def png(size, path):
             + chunk(b"IDAT", zlib.compress(bytes(px))) + chunk(b"IEND", b""))
     open(path, "wb").write(data)
 
-os.makedirs("icons", exist_ok=True)
+out = os.path.join(os.path.dirname(__file__), "..", "src", "icons")
+os.makedirs(out, exist_ok=True)
 for s in (16, 32, 48, 128):
-    png(s, f"icons/icon{s}.png")
+    png(s, os.path.join(out, f"icon{s}.png"))
 print("icons generated")

@@ -1,8 +1,20 @@
-# DoH 快速切换（Edge 扩展）
+# DoH 快速切换（Edge / Chrome 扩展）
 
-管理常用 DoH（安全 DNS）服务器：点击即复制模板地址并自动打开 `edge://settings/privacy`，在「使用安全的 DNS」→「选择服务提供商」中粘贴完成切换。
+管理常用 DoH（安全 DNS）服务器：点击即复制模板地址并自动打开浏览器设置页（Edge：`edge://settings/privacy`，Chrome：`chrome://settings/security`），在「使用安全的 DNS」→「选择服务提供商」中粘贴完成切换。
 
-> 说明：Chromium/Edge 扩展 API 不开放 DoH 设置，因此无法全自动切换，本扩展采用"复制 + 跳转设置页"的辅助方案。
+> 说明：Chromium 扩展 API 不开放 DoH 设置，因此无法全自动切换，本扩展采用"复制 + 跳转设置页"的辅助方案。
+
+## 工程结构
+
+```
+src/                  # 扩展本体（加载此目录）
+├── manifest.json
+├── popup/            # 弹窗界面
+├── options/          # 服务器管理选项页
+├── shared/servers.js # 预设列表与存储读取
+└── icons/
+scripts/gen_icons.py  # 生成占位图标
+```
 
 ## 功能
 
@@ -13,9 +25,9 @@
 
 ## 安装
 
-1. 运行 `python3 gen_icons.py` 生成图标（仓库未提交 PNG 时需要）
-2. 打开 `edge://extensions`，开启「开发人员模式」
-3. 「加载解压缩的扩展」→ 选择本目录
+1. 如缺少图标，运行 `python3 scripts/gen_icons.py`
+2. 打开 `edge://extensions`（或 `chrome://extensions`），开启「开发人员模式」
+3. 「加载解压缩的扩展」→ 选择 `src/` 目录
 
 ## 使用
 
