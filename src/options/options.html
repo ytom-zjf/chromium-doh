@@ -7,8 +7,11 @@
     :root { color-scheme: light dark; }
     body { max-width: 640px; margin: 32px auto; font: 14px/1.6 system-ui, "Segoe UI", sans-serif; padding: 0 16px; }
     h1 { font-size: 20px; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; table-layout: fixed; }
     th, td { text-align: left; padding: 8px; border-bottom: 1px solid #8884; word-break: break-all; }
+    col.name { width: 120px; }
+    col.latency { width: 90px; }
+    col.action { width: 70px; }
     input { width: 100%; padding: 6px 8px; box-sizing: border-box; }
     button { padding: 6px 14px; cursor: pointer; }
     form { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; }
@@ -22,6 +25,9 @@
   <h1>服务器管理</h1>
   <p><button id="testAll">测试全部延迟</button></p>
   <table>
+    <colgroup>
+      <col class="name" /><col /><col class="latency" /><col class="action" />
+    </colgroup>
     <thead><tr><th>名称</th><th>DoH 模板地址</th><th>延迟</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
