@@ -32,7 +32,7 @@ scripts/pack.sh       # 打包为 dist/doh-switcher-<版本>.zip
 
 ## 打包
 
-运行 `./scripts/pack.sh`，生成 `dist/doh-switcher-<版本>.zip`（manifest 在 zip 根目录），可直接上传到 Edge 加载项 / Chrome Web Store 开发者后台。
+运行 `./scripts/pack.sh`（Windows 用 `powershell -File scripts\pack.ps1`），生成 `dist/doh-switcher-<版本>.zip`（manifest 在 zip 根目录），可直接上传到 Edge 加载项 / Chrome Web Store 开发者后台。
 
 ## 使用
 
