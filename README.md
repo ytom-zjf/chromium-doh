@@ -14,6 +14,7 @@ src/                  # 扩展本体（加载此目录）
 ├── shared/servers.js # 预设列表与存储读取
 └── icons/
 scripts/gen_icons.py  # 生成占位图标
+scripts/pack.sh       # 打包为 dist/doh-switcher-<版本>.zip
 ```
 
 ## 功能
@@ -28,6 +29,10 @@ scripts/gen_icons.py  # 生成占位图标
 1. 如缺少图标，运行 `python3 scripts/gen_icons.py`
 2. 打开 `edge://extensions`（或 `chrome://extensions`），开启「开发人员模式」
 3. 「加载解压缩的扩展」→ 选择 `src/` 目录
+
+## 打包
+
+运行 `./scripts/pack.sh`，生成 `dist/doh-switcher-<版本>.zip`（manifest 在 zip 根目录），可直接上传到 Edge 加载项 / Chrome Web Store 开发者后台。
 
 ## 使用
 
